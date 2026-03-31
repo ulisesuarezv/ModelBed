@@ -49,7 +49,7 @@ const extractMetrics = (scene) => {
 
 export const ShowcaseModel = forwardRef(({ wireframe, onMetrics, onReady }, ref) => {
   const groupRef = useRef();
-  const { scene } = useGLTF('/models/eclair.glb');
+  const { scene } = useGLTF('/models/milu_dormitorio1.glb');
 
   // Expose the scene for GUI access
   useImperativeHandle(ref, () => ({
@@ -119,4 +119,4 @@ export const ShowcaseModel = forwardRef(({ wireframe, onMetrics, onReady }, ref)
 
 ShowcaseModel.displayName = 'ShowcaseModel';
 
-useGLTF.preload('/models/eclair.glb');
+useGLTF.preload('/models/milu_dormitorio1.glb');

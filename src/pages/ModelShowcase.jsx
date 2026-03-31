@@ -13,6 +13,7 @@ const ModelShowcase = () => {
   const [autoRotate, setAutoRotate] = useState(false);
   const [showGrid, setShowGrid] = useState(false);
   const [metrics, setMetrics] = useState(null);
+  const [modelReady, setModelReady] = useState(false);
 
   const sceneRef = useRef();
   const pageRef = useRef();
@@ -85,7 +86,7 @@ const ModelShowcase = () => {
     { label: 'MAT', value: String(metrics?.materials ?? '—') },
     { label: 'TEX', value: String(metrics?.textures ?? '—') },
     { label: 'FMT', value: 'glTF 2.0 (.glb)' },
-    { label: 'SIZE', value: '11.2 MB' },
+    { label: 'SIZE', value: '29.4 MB' },
     {
       label: 'DIM',
       value: metrics
@@ -100,7 +101,7 @@ const ModelShowcase = () => {
       <div className={styles.sidebar}>
         <div className={styles.titleBlock}>
           <h1 className={styles.title} ref={titleRef}>
-            {t('showcase.title', 'ECLAIR')}
+            {t('showcase.title', 'MESA VIDRIO')}
           </h1>
           <div className={styles.divider} ref={dividerRef} />
           <p className={styles.subtitle} ref={subtitleRef}>
@@ -126,13 +127,13 @@ const ModelShowcase = () => {
             autoRotate={autoRotate}
             showGrid={showGrid}
             onMetrics={handleMetrics}
-            onModelReady={() => {}}
+            onModelReady={() => setModelReady(true)}
           />
         </div>
       </div>
 
       <div className={styles.debugPanel} ref={debugPanelRef}>
-        <ShowcaseGUI sceneRef={sceneRef} />
+        <ShowcaseGUI sceneRef={sceneRef} modelReady={modelReady} />
       </div>
 
       <div className={styles.bottomBar} ref={bottomBarRef}>

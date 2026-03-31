@@ -77,7 +77,7 @@ export const ShowcaseScene = forwardRef(({
 
   return (
     <Canvas
-      camera={{ position: [0, 0.5, 4], fov: 40 }}
+      camera={{ position: [0, 0.8, 3], fov: 45 }}
       gl={{
         antialias: true,
         alpha: false,
@@ -89,16 +89,16 @@ export const ShowcaseScene = forwardRef(({
       style={{ background: '#0A0A0A' }}
     >
       <Suspense fallback={<Loader />}>
-        <ambientLight ref={ambientLightRef} intensity={0} />
+        <ambientLight ref={ambientLightRef} intensity={0.5} />
         <directionalLight
           ref={dirLight1Ref}
           position={[5, 8, 5]}
-          intensity={0}
+          intensity={1.5}
           castShadow
           shadow-mapSize={1024}
         />
-        <directionalLight ref={dirLight2Ref} position={[-5, 3, -3]} intensity={0} />
-        <directionalLight ref={dirLight3Ref} position={[0, -3, 5]} intensity={0} />
+        <directionalLight ref={dirLight2Ref} position={[-5, 3, -3]} intensity={0.8} />
+        <directionalLight ref={dirLight3Ref} position={[0, -3, 5]} intensity={0.4} />
 
         <ShowcaseModel
           ref={modelRef}
@@ -125,8 +125,8 @@ export const ShowcaseScene = forwardRef(({
           enablePan
           enableDamping
           dampingFactor={0.05}
-          minDistance={1.5}
-          maxDistance={10}
+          minDistance={1}
+          maxDistance={30}
           minPolarAngle={0}
           maxPolarAngle={Math.PI}
           autoRotate={autoRotate}
